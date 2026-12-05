@@ -1,0 +1,39 @@
+/* Shared by the popup and the options page: colors follow the system light/dark setting. */
+:root {
+  --bg: #fbfaf8;
+  --panel: #f1efea;
+  --text: #1d1b18;
+  --muted: #6d675e;
+  --line: #ddd8cf;
+  --accent: #e8590c;
+  --accent-soft: #fde4d4;
+  --boost: #2f9e44;
+  --cut: #e8590c;
+  --quiet: #7048e8;
+  --quiet-soft: #ece5ff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161a;
+    --panel: #222126;
+    --text: #ecebe8;
+    --muted: #9a968e;
+    --line: #34323a;
+    --accent: #ff7a2f;
+    --accent-soft: #3a2518;
+    --boost: #51cf66;
+    --cut: #ff7a2f;
+    --quiet: #9775fa;
+    --quiet-soft: #2a2340;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+button { font: inherit; color: inherit; cursor: pointer; }

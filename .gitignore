@@ -1,0 +1,22 @@
+# deps
+node_modules/
+
+# build output (npm run build regenerates all of these)
+dist/
+.output/
+.wxt/
+dsp/target/
+public/dsp.wasm
+*.zip
+
+# test media + renders: large, downloadable (npm run fetch-test-audio), CC BY 3.0
+test-audio/
+
+# local / editor / OS
+.DS_Store
+*.log
+.env
+.env.*
+.idea/
+.vscode/*
+!.vscode/extensions.json

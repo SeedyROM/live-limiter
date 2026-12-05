@@ -1,0 +1,4 @@
+# Pinned so the shipped dsp.wasm can be rebuilt exactly (AMO source review).
+[toolchain]
+channel = "1.100.1"
+targets = ["wasm32-unknown-unknown"]

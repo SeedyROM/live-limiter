@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="manifest.open_in_tab" content="true" />
+    <title>Live Limiter options</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/icon/48.png" width="32" height="32" alt="" />
+        <h1>Live Limiter</h1>
+      </header>
+
+      <section class="card" id="quiet-card">
+        <div class="head">
+          <div>
+            <h2>Quiet hours</h2>
+            <p class="hint">
+              For late nights. Between these hours every site switches to its own quieter profile:
+              Wall of sound compression and 6 dB less output, so explosions don't wake anyone and
+              whispers stay clear. Anything you change in the popup during quiet hours only changes
+              that profile; your daytime settings stay as they are.
+            </p>
+          </div>
+          <label class="switch" title="Turn quiet hours on or off">
+            <input id="quiet" type="checkbox" role="switch" aria-label="Quiet hours" />
+            <span></span>
+          </label>
+        </div>
+        <div class="hours">
+          <label for="from">From</label> <select id="from"></select>
+          <label for="to">to</label> <select id="to"></select>
+        </div>
+        <p id="quiet-state" class="state" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2>Remembered sites</h2>
+            <p class="hint">
+              Settings are saved per site as you change them in the popup. A site you haven't tuned
+              starts from whatever you used last.
+            </p>
+          </div>
+          <button id="forget-all" class="btn danger">Forget all</button>
+        </div>
+        <ul id="sites" class="sites"></ul>
+        <p id="no-sites" class="empty" hidden>Nothing yet. Change a setting in the popup on any site and it shows up here.</p>
+      </section>
+
+      <section class="card" id="follow-card">
+        <div class="head">
+          <div>
+            <h2>Follow sites as tabs navigate</h2>
+            <p class="hint">
+              Switch to each site's settings as soon as a processing tab goes to another site. Off,
+              the tab keeps the old site's settings until you open the popup or press the shortcut
+              there. Chrome will ask to let Live Limiter read your browsing history: it only looks at
+              the address of tabs it's processing, and never stores or sends it anywhere.
+            </p>
+          </div>
+          <label class="switch accent" title="Follow sites as tabs navigate">
+            <input id="follow" type="checkbox" role="switch" aria-label="Follow sites as tabs navigate" />
+            <span></span>
+          </label>
+        </div>
+        <p id="follow-state" class="state" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2>Keyboard shortcut</h2>
+            <p class="hint" id="shortcut-text"></p>
+          </div>
+          <button id="shortcut-edit" class="btn">Change</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

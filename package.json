@@ -1,0 +1,41 @@
+{
+  "name": "live-limiter",
+  "description": "Real-time leveling, multiband compression and true-peak limiting for any tab's audio",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "predev": "npm run build:wasm",
+    "dev": "wxt",
+    "prebuild": "npm run build:wasm",
+    "build": "wxt build",
+    "prezip": "npm run build:wasm",
+    "zip": "wxt zip",
+    "build:firefox": "npm run build:wasm && wxt build -b firefox",
+    "zip:firefox": "npm run build:wasm && wxt zip -b firefox",
+    "build:safari": "npm run build:wasm && wxt build -b safari && bash scripts/safari-app.sh",
+    "compile": "tsc --noEmit",
+    "test:dsp": "cargo test --manifest-path dsp/Cargo.toml -p live-limiter-dsp",
+    "test:wasm": "npm run build:wasm && node --test tests/*.test.mjs tests/*.test.ts",
+    "test": "npm run test:dsp && npm run test:wasm",
+    "test:e2e": "wxt build && node tests/e2e.mjs",
+    "test:e2e:firefox": "wxt build -b firefox && node tests/e2e-firefox.mjs",
+    "test:e2e:audible": "wxt build && E2E_AUDIBLE=1 node tests/e2e.mjs",
+    "render": "cargo run --release --manifest-path dsp/Cargo.toml -p ll-render --",
+    "fetch-test-audio": "bash scripts/fetch-test-audio.sh",
+    "postinstall": "wxt prepare",
+    "icons": "bash scripts/make-icons.sh",
+    "store-assets": "bash scripts/store-assets.sh"
+  },
+  "devDependencies": {
+    "binaryen": "132.0.0",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^7.0.2",
+    "wxt": "^0.21.5"
+  }
+}

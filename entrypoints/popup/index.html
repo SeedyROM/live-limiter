@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Limiter</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <h1>Live Limiter</h1>
+        <span id="status" class="status">Off</span>
+      </div>
+      <button id="power" class="power" aria-pressed="false" title="Process this tab's audio">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <p id="error" class="error" hidden></p>
+
+    <section class="control">
+      <div class="row">
+        <label for="intensity">Intensity</label>
+        <output id="intensity-out"></output>
+      </div>
+      <input id="intensity" type="range" min="0" max="1" step="0.01" />
+      <div class="presets">
+        <button data-preset="0.3">Light</button>
+        <button data-preset="0.6">Movie</button>
+        <button data-preset="1">Wall of sound</button>
+      </div>
+    </section>
+
+    <section class="control">
+      <div class="row">
+        <label for="dialog">Dialogue boost</label>
+        <output id="dialog-out"></output>
+      </div>
+      <input id="dialog" type="range" min="0" max="9" step="0.5" />
+    </section>
+
+    <section class="control">
+      <div class="row">
+        <label for="output">Output</label>
+        <output id="output-out"></output>
+      </div>
+      <input id="output" type="range" min="-30" max="12" step="0.5" list="output-zero" title="Double-click to reset to 0 dB" />
+      <datalist id="output-zero"><option value="0"></option></datalist>
+      <div class="row sub">
+        <label for="ceiling">Ceiling</label>
+        <output id="ceiling-out"></output>
+      </div>
+      <input id="ceiling" class="sub" type="range" min="-3" max="-0.1" step="0.1" list="ceiling-default" title="Max true peak. Double-click to reset to -1 dBTP" />
+      <datalist id="ceiling-default"><option value="-1"></option></datalist>
+    </section>
+
+    <section class="meters" aria-label="Gain meters">
+      <div class="meter" data-meter="levelerDb"><span>Leveler</span><div class="bar bipolar"><i></i></div><b></b></div>
+      <div class="meter" data-meter="lowGr" title="Below 120 Hz: booms, LFE"><span>Low</span><div class="bar"><i></i></div><b></b></div>
+      <div class="meter" data-meter="lowMidGr" title="120 Hz - 1 kHz: voice body, warmth"><span>Body</span><div class="bar"><i></i></div><b></b></div>
+      <div class="meter" data-meter="highMidGr" title="1 - 5 kHz: intelligibility"><span>Presence</span><div class="bar"><i></i></div><b></b></div>
+      <div class="meter" data-meter="highGr" title="Above 5 kHz: sibilance, glass, gunshots"><span>Air</span><div class="bar"><i></i></div><b></b></div>
+      <div class="meter" data-meter="limiterGr"><span>Limiter <em id="limit-led" class="led" title="Lights when the limiter cuts more than 6 dB. Lower Output for less squash."></em></span><div class="bar"><i></i></div><b></b></div>
+      <div class="level" aria-label="Output level">
+        <div class="meter"><span>Output</span><div class="bar scale" id="out-bar"><i id="out-fill"></i><u id="out-peak"></u></div><b id="out-lufs">—</b></div>
+        <div class="lufs">
+          <span>In <b id="in-lufs">—</b> → Out <b id="out-lufs2">—</b> LUFS</span>
+          <span>Peak <b id="out-peak-db">—</b></span>
+        </div>
+      </div>
+    </section>
+
+    <button id="bypass" class="bypass" aria-pressed="false">A/B: processed</button>
+
+    <footer>
+      <span id="site" title="Settings are remembered per site"></span>
+      <span class="links">
+        <span id="shortcut"></span>
+        <button id="options" class="link" title="Quiet hours, remembered sites, keyboard shortcut">Options</button>
+      </span>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

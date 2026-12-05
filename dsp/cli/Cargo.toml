@@ -1,0 +1,10 @@
+[package]
+name = "ll-render"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+live-limiter-dsp = { path = "../core" }
+hound = "3.5"
+ebur128 = "0.1"

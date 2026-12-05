@@ -1,0 +1,75 @@
+@import '@/assets/theme.css';
+
+body { width: 300px; padding: 14px; }
+
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.title { display: flex; align-items: baseline; gap: 8px; }
+h1 { font-size: 15px; margin: 0; letter-spacing: -0.01em; }
+.status { color: var(--muted); font-size: 12px; }
+.status.on { color: var(--accent); font-weight: 600; }
+
+.power {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  display: grid; place-items: center;
+}
+.power[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.power:disabled { opacity: 0.5; cursor: progress; }
+
+.error { color: var(--cut); background: var(--accent-soft); padding: 8px; border-radius: 6px; margin: 0 0 10px; font-size: 12px; }
+
+.control { margin-bottom: 12px; }
+.row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+label { font-weight: 550; }
+output { color: var(--muted); font-variant-numeric: tabular-nums; }
+input[type='range'] { width: 100%; accent-color: var(--accent); margin: 0; }
+
+.presets { display: flex; gap: 6px; margin-top: 6px; }
+.presets button {
+  flex: 1; padding: 4px 0; border-radius: 6px; font-size: 12px;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.presets button.active { border-color: var(--accent); color: var(--accent); }
+
+.meters { background: var(--panel); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.meter { display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 8px; height: 18px; }
+.meter span { color: var(--muted); font-size: 11px; }
+.meter b { font-weight: 500; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--cut); transition: width 80ms linear; }
+.bar.bipolar::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.bar.bipolar i { right: auto; left: 50%; background: var(--boost); }
+.bar.bipolar i.neg { left: auto; right: 50%; background: var(--cut); }
+.lufs { margin-top: 6px; font-size: 11px; color: var(--muted); }
+.lufs b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.bypass {
+  width: 100%; padding: 8px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); font-weight: 550;
+}
+.bypass[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+.disabled .control, .disabled .meters, .disabled .bypass { opacity: 0.45; }
+
+/* footer: which site these settings belong to, the shortcut, a way into Options */
+footer { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+#site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.links { display: flex; gap: 8px; white-space: nowrap; }
+.link { border: 0; padding: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.link:hover { color: var(--text); }
+.status.quiet { color: var(--quiet); }
+
+/* Output loudness: -40..0 dBFS scale, fill = short-term LUFS, tick = peak hold, line = ceiling (--ceil) */
+.level { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.bar.scale i { right: auto; left: 0; background: var(--boost); }
+.bar.scale::after { content: ''; position: absolute; left: var(--ceil, 97.5%); top: 0; bottom: 0; width: 1px; background: var(--cut); }
+.bar.scale u { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--text); opacity: 0; transition: left 80ms linear; }
+.lufs { display: flex; justify-content: space-between; }
+/* "limiting hard" LED next to the Limiter label: snaps on, holds, fades out (no layout shift, no text to read) */
+.led { display: inline-block; width: 6px; height: 6px; margin-left: 3px; vertical-align: 1px; border-radius: 50%; background: var(--line); transition: background 400ms ease-out, box-shadow 400ms ease-out; }
+.led.on { background: var(--cut); box-shadow: 0 0 5px var(--cut); transition: none; }
+
+/* secondary control under Output */
+.row.sub { margin-top: 8px; font-size: 12px; }
+.row.sub label { font-weight: 500; color: var(--muted); }
+input.sub { height: 14px; }

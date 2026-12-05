@@ -1,0 +1,5 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  // tests run in Node (no @types/node here); the extension code they import is checked anyway
+  "exclude": ["node_modules", "dist", "tests"]
+}
